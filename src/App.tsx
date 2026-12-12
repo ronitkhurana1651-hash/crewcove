@@ -1378,7 +1378,7 @@ const CrewCoveLogo: React.FC<{ size?: 'sm' | 'md' | 'lg' }> = ({ size = 'md' }) 
         <path d="M19.2 17.6L22.2 15.6" stroke="#818CF8" strokeWidth="1.8" strokeLinecap="round" />
         <path d="M19.2 20.4L22.2 22.4" stroke="#A78BFA" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
-      <span className={`font-bold tracking-tight text-slate-900 ${textClass}`}>
+      <span className={`font-semibold tracking-tight text-[#171717] ${textClass}`}>
         Crew<span className="text-indigo-600">Cove</span>
       </span>
     </div>
@@ -1398,13 +1398,13 @@ const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:opacity-50 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center gap-2 font-medium rounded-[10px] transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600/25 disabled:opacity-50 disabled:cursor-not-allowed';
   const variants = {
-    primary: 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm',
-    secondary: 'bg-slate-900 text-white hover:bg-slate-800 shadow-sm',
-    outline: 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300',
-    ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-    danger: 'bg-rose-600 text-white hover:bg-rose-700 shadow-sm',
+    primary: 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-[0_1px_2px_rgba(0,0,0,0.05)]',
+    secondary: 'bg-[#171717] text-white hover:bg-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.05)]',
+    outline: 'bg-white text-[#171717] border border-[#EAEAEA] hover:bg-[#FAFAFA] hover:border-neutral-300',
+    ghost: 'bg-transparent text-neutral-600 hover:bg-neutral-100 hover:text-[#171717]',
+    danger: 'bg-rose-600 text-white hover:bg-rose-700 shadow-[0_1px_2px_rgba(0,0,0,0.05)]',
   };
   const sizes = {
     sm: 'text-xs px-3 py-1.5',
@@ -1424,12 +1424,12 @@ const Badge: React.FC<{
   className?: string;
 }> = ({ children, variant = 'neutral', className = '' }) => {
   const styles = {
-    neutral: 'bg-slate-100 text-slate-700 border-slate-200',
-    indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-    violet: 'bg-violet-50 text-violet-700 border-violet-200',
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    amber: 'bg-amber-50 text-amber-800 border-amber-200',
-    rose: 'bg-rose-50 text-rose-700 border-rose-200',
+    neutral: 'bg-[#F5F5F5] text-neutral-700 border-[#EAEAEA]',
+    indigo: 'bg-indigo-50/70 text-indigo-700 border-indigo-200/80',
+    violet: 'bg-indigo-50/50 text-indigo-700 border-indigo-200/70',
+    emerald: 'bg-emerald-50/70 text-emerald-700 border-emerald-200/80',
+    amber: 'bg-amber-50/70 text-amber-800 border-amber-200/80',
+    rose: 'bg-rose-50/70 text-rose-700 border-rose-200/80',
   };
   return (
     <span
@@ -1460,7 +1460,7 @@ const Modal: React.FC<{
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30"
       onClick={onClose}
     >
       <div
@@ -1468,17 +1468,17 @@ const Modal: React.FC<{
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className={`w-full ${maxWidth} bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden max-h-[90vh] flex flex-col`}
+        className={`w-full ${maxWidth} bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_12px_32px_rgba(0,0,0,0.08)] overflow-hidden max-h-[90vh] flex flex-col`}
       >
-        <div className="flex items-start justify-between px-6 py-4 border-b border-slate-100">
+        <div className="flex items-start justify-between px-6 py-4 border-b border-[#EAEAEA]">
           <div>
-            <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+            <h3 className="text-base font-semibold text-[#171717]">{title}</h3>
+            {subtitle && <p className="text-xs text-neutral-500 mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+            className="p-1.5 rounded-lg text-neutral-400 hover:text-[#171717] hover:bg-neutral-100 transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -1500,7 +1500,7 @@ const ConfirmDialog: React.FC<{
   onCancel: () => void;
 }> = ({ open, title, message, confirmLabel = 'Confirm', danger = false, onConfirm, onCancel }) => (
   <Modal open={open} onClose={onCancel} title={title} maxWidth="max-w-md">
-    <p className="text-sm text-slate-600 mb-6">{message}</p>
+    <p className="text-sm text-neutral-600 mb-6">{message}</p>
     <div className="flex justify-end gap-2">
       <Button variant="outline" onClick={onCancel}>
         Cancel
@@ -1520,12 +1520,12 @@ const ToastContainer: React.FC = () => {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium bg-white ${
+          className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-[12px] border shadow-[0_4px_16px_rgba(0,0,0,0.06)] text-sm font-medium bg-white ${
             t.type === 'success'
-              ? 'border-emerald-200 text-slate-900'
+              ? 'border-emerald-200 text-[#171717]'
               : t.type === 'error'
               ? 'border-rose-200 text-rose-900'
-              : 'border-indigo-200 text-slate-900'
+              : 'border-[#EAEAEA] text-[#171717]'
           }`}
         >
           <div className="flex items-center gap-2.5">
@@ -1536,7 +1536,7 @@ const ToastContainer: React.FC = () => {
           </div>
           <button
             onClick={() => dismissToast(t.id)}
-            className="text-slate-400 hover:text-slate-600"
+            className="text-neutral-400 hover:text-[#171717] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -1623,28 +1623,28 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
   ).length;
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#171717]">
       {/* Sticky Navbar */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <button onClick={() => navigate({ name: 'landing' })} className="focus:outline-none">
             <CrewCoveLogo />
           </button>
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-            <a href="#how-it-works" className="hover:text-slate-900 transition-colors">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-600">
+            <a href="#how-it-works" className="hover:text-[#171717] transition-colors">
               How It Works
             </a>
-            <a href="#matching-engine" className="hover:text-slate-900 transition-colors">
+            <a href="#matching-engine" className="hover:text-[#171717] transition-colors">
               Matching Engine
             </a>
-            <a href="#skill-gap" className="hover:text-slate-900 transition-colors">
+            <a href="#skill-gap" className="hover:text-[#171717] transition-colors">
               Skill-Gap
             </a>
-            <a href="#projects" className="hover:text-slate-900 transition-colors">
+            <a href="#projects" className="hover:text-[#171717] transition-colors">
               Projects
             </a>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Button variant="ghost" size="sm" onClick={() => navigate({ name: 'login' })}>
               Log In
             </Button>
@@ -1657,23 +1657,23 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-slate-50/70 border-b border-slate-200">
+      <section className="bg-[#FAFAFA] border-b border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#EAEAEA] text-indigo-600 text-xs font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <Sparkles className="w-3.5 h-3.5" />
                 Project-First Student Collaboration
               </div>
-              <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+              <h1 className="text-3xl sm:text-[42px] font-semibold tracking-tight text-[#171717] leading-[1.14]">
                 Find Your People. <span className="text-indigo-600">Build Something Real.</span>
               </h1>
-              <p className="text-lg text-slate-600 leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl">
                 Stop searching chaotic group chats for teammates. CrewCove starts with your project,
                 pinpoints missing team skills, and matches you with compatible student builders using
                 transparent scoring.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button size="lg" onClick={() => enterDemoMode('stu-1')}>
                   Find Your Team
                   <ArrowRight className="w-4 h-4" />
@@ -1689,7 +1689,7 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
                   Explore Projects
                 </Button>
               </div>
-              <div className="flex flex-wrap items-center gap-6 pt-3 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-6 pt-2 text-xs text-neutral-500">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   100% Explainable Matching
@@ -1707,21 +1707,21 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
 
             {/* Interactive Live Product Preview Card */}
             <div className="lg:col-span-6">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 space-y-5">
+              <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_4px_16px_rgba(0,0,0,0.04)] p-6 space-y-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <div className="flex items-center gap-2 mb-1.5">
+                    <div className="flex items-center gap-2 mb-2">
                       <Badge variant="indigo">{flagship.domain}</Badge>
                       <Badge variant="neutral">Live Demo Preview</Badge>
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900">{flagship.title}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <h3 className="text-lg font-semibold text-[#171717]">{flagship.title}</h3>
+                    <p className="text-xs text-neutral-500 mt-0.5">
                       Team: {flagship.members.length}/{flagship.teamSize} members • {flagship.collaborationMode}
                     </p>
                   </div>
                   <div className="text-right">
-                    <div className="text-2xl font-bold text-indigo-600">{flagshipGap.coveragePercent}%</div>
-                    <div className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
+                    <div className="text-2xl font-semibold tabular-nums text-indigo-600">{flagshipGap.coveragePercent}%</div>
+                    <div className="text-[11px] font-medium text-neutral-500 uppercase tracking-wider">
                       Skill Coverage
                     </div>
                   </div>
@@ -1729,9 +1729,9 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
 
                 {/* Progress Bar */}
                 <div>
-                  <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div className="h-2 w-full bg-neutral-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-indigo-600 rounded-full transition-all duration-500"
+                      className="h-full bg-indigo-600 rounded-full transition-all duration-300"
                       style={{ width: `${flagshipGap.coveragePercent}%` }}
                     />
                   </div>
@@ -1739,25 +1739,25 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
 
                 {/* Covered vs Missing */}
                 <div className="grid sm:grid-cols-2 gap-4 pt-1">
-                  <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
-                    <div className="text-xs font-semibold text-emerald-800 mb-2 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                  <div className="p-3.5 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA]">
+                    <div className="text-xs font-semibold text-[#171717] mb-2 flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       Covered Skills ({flagshipGap.coveredSkills.length})
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {flagshipGap.coveredSkills.map((sk) => (
                         <span
                           key={sk}
-                          className="px-2 py-0.5 rounded-md bg-white border border-emerald-200 text-xs font-medium text-emerald-800"
+                          className="px-2 py-0.5 rounded-md bg-white border border-[#EAEAEA] text-xs font-medium text-neutral-700"
                         >
                           {sk}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
-                    <div className="text-xs font-semibold text-amber-900 mb-2 flex items-center gap-1.5">
-                      <AlertCircle className="w-3.5 h-3.5" />
+                  <div className="p-3.5 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA]">
+                    <div className="text-xs font-semibold text-[#171717] mb-2 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
                       Missing Skills ({flagshipGap.missingSkills.length})
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -1765,7 +1765,7 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
                         flagshipGap.missingSkills.map((sk) => (
                           <span
                             key={sk}
-                            className="px-2 py-0.5 rounded-md bg-white border border-amber-300 text-xs font-medium text-amber-900"
+                            className="px-2 py-0.5 rounded-md bg-white border border-amber-200 text-xs font-medium text-amber-800"
                           >
                             {sk}
                           </span>
@@ -1778,17 +1778,17 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
                 </div>
 
                 {/* Top Suggested Collaborator */}
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
+                <div className="p-4 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA] flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-indigo-600 text-white font-semibold text-sm flex items-center justify-center shrink-0">
                       {topCandidate.avatarInitials}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-slate-900">{topCandidate.name}</span>
-                        <Badge variant="violet">{topMatch.score}% Match</Badge>
+                        <span className="text-sm font-semibold text-[#171717]">{topCandidate.name}</span>
+                        <Badge variant="indigo">{topMatch.score}% Match</Badge>
                       </div>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <p className="text-xs text-neutral-600 mt-0.5">
                         {topMatch.complementarySkills.length > 0
                           ? `Fills ${topMatch.complementarySkills.join(', ')} (+${topMatch.coverageGainPercent}% team coverage)`
                           : topMatch.explanation}
@@ -1813,62 +1813,64 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
       </section>
 
       {/* Problem vs Solution */}
-      <section className="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900">
-            Why student teams stall before writing a line of code
-          </h2>
-          <p className="text-slate-600 mt-3">
-            Traditional campus networking starts with unstructured chat messages. CrewCove starts with
-            the project&apos;s exact skill requirements.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-4">
-            <Badge variant="rose">The Old Way</Badge>
-            <h3 className="text-lg font-bold text-slate-900">Unstructured Group Chats</h3>
-            <ul className="space-y-3 text-sm text-slate-600">
-              <li className="flex items-start gap-2.5">
-                <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                &ldquo;Anyone know ML for a hackathon?&rdquo; buried under 200 messages.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                Teams end up with 3 frontend devs and zero backend or ML coverage.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                Mismatched weekly availability discovered days before the deadline.
-              </li>
-            </ul>
+      <section className="py-16 lg:py-20 bg-white border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#171717]">
+              Why student teams stall before writing a line of code
+            </h2>
+            <p className="text-neutral-600 mt-3 text-sm sm:text-base">
+              Traditional campus networking starts with unstructured chat messages. CrewCove starts with
+              the project&apos;s exact skill requirements.
+            </p>
           </div>
-          <div className="p-6 rounded-2xl border border-indigo-200 bg-indigo-50/30 space-y-4">
-            <Badge variant="indigo">The CrewCove Way</Badge>
-            <h3 className="text-lg font-bold text-slate-900">Project-First Skill Matching</h3>
-            <ul className="space-y-3 text-sm text-slate-700">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                Every project declares required skills, roles, and weekly commitment upfront.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                Live Skill-Gap Analysis highlights missing capabilities and who can fill them.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                Accepted teammates move directly into a shared Kanban &amp; milestone workspace.
-              </li>
-            </ul>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-[14px] border border-[#EAEAEA] bg-[#FAFAFA] space-y-4">
+              <Badge variant="rose">The Old Way</Badge>
+              <h3 className="text-lg font-semibold text-[#171717]">Unstructured Group Chats</h3>
+              <ul className="space-y-3 text-sm text-neutral-600">
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  &ldquo;Anyone know ML for a hackathon?&rdquo; buried under 200 messages.
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  Teams end up with 3 frontend devs and zero backend or ML coverage.
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  Mismatched weekly availability discovered days before the deadline.
+                </li>
+              </ul>
+            </div>
+            <div className="p-6 rounded-[14px] border border-[#EAEAEA] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-4">
+              <Badge variant="indigo">The CrewCove Way</Badge>
+              <h3 className="text-lg font-semibold text-[#171717]">Project-First Skill Matching</h3>
+              <ul className="space-y-3 text-sm text-neutral-700">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  Every project declares required skills, roles, and weekly commitment upfront.
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  Live Skill-Gap Analysis highlights missing capabilities and who can fill them.
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  Accepted teammates move directly into a shared Kanban &amp; milestone workspace.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-16 bg-slate-50 border-y border-slate-200">
+      <section id="how-it-works" className="py-16 lg:py-20 bg-[#FAFAFA] border-b border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">How CrewCove Works</h2>
-            <p className="text-slate-600 mt-2">From idea to a balanced, shipping team in three structured steps.</p>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#171717]">How CrewCove Works</h2>
+            <p className="text-neutral-600 mt-2 text-sm sm:text-base">From idea to a balanced, shipping team in three structured steps.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -1891,15 +1893,15 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
                 desc: 'Review structured applications, accept teammates to update coverage, and execute tasks in your workspace.',
               },
             ].map((item) => (
-              <div key={item.step} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div key={item.step} className="bg-white p-6 rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-[10px] bg-indigo-50 text-indigo-600 flex items-center justify-center">
                     <item.icon className="w-5 h-5" />
                   </div>
-                  <span className="text-xs font-bold text-slate-400 tracking-widest">{item.step}</span>
+                  <span className="text-xs font-semibold tabular-nums text-neutral-400 tracking-widest">{item.step}</span>
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                <h3 className="text-base font-semibold text-[#171717] mb-2">{item.title}</h3>
+                <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -1907,35 +1909,35 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
       </section>
 
       {/* Deterministic Matching Engine Showcase */}
-      <section id="matching-engine" className="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
+      <section id="matching-engine" className="py-16 lg:py-20 bg-white border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <Badge variant="violet">Transparent Algorithm</Badge>
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+            <Badge variant="indigo">Transparent Algorithm</Badge>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#171717]">
               Deterministic, Explainable Compatibility Scoring
             </h2>
-            <p className="text-slate-600 text-sm leading-relaxed">
+            <p className="text-neutral-600 text-sm leading-relaxed">
               No black-box scores or random recommendations. Every compatibility percentage is computed
               deterministically across five weighted dimensions so students know exactly why a team fits.
             </p>
           </div>
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div className="lg:col-span-7 bg-[#FAFAFA] rounded-[14px] border border-[#EAEAEA] p-6 space-y-4">
             {[
-              { label: 'Required Skill Overlap', weight: '40%', width: '40%', color: 'bg-indigo-600', desc: 'Direct match between student skills and project requirements.' },
-              { label: 'Complementary Skill Coverage', weight: '25%', width: '25%', color: 'bg-violet-600', desc: 'Extra weight when the student fills skills the current team is missing.' },
-              { label: 'Availability Compatibility', weight: '20%', width: '20%', color: 'bg-emerald-600', desc: 'Alignment of weekly hours and preferred working schedules.' },
-              { label: 'Shared Interests & Domain', weight: '10%', width: '10%', color: 'bg-sky-600', desc: 'Overlap with project domain and student focus areas.' },
-              { label: 'Experience Compatibility', weight: '5%', width: '5%', color: 'bg-slate-600', desc: 'Match between project difficulty and student experience.' },
+              { label: 'Technical Skills', weight: '40%', width: '40%', color: 'bg-indigo-600', desc: 'Direct match between student technical skills and project requirements.' },
+              { label: 'Non-Technical Skills', weight: '25%', width: '25%', color: 'bg-indigo-500', desc: 'Product, research, and coordination skills needed by the team.' },
+              { label: 'Shared Interests & Domain', weight: '20%', width: '20%', color: 'bg-emerald-600', desc: 'Overlap with project domain and student focus areas.' },
+              { label: 'Availability Compatibility', weight: '10%', width: '10%', color: 'bg-neutral-700', desc: 'Alignment of weekly hours and preferred working schedules.' },
+              { label: 'Experience Compatibility', weight: '5%', width: '5%', color: 'bg-neutral-500', desc: 'Match between project difficulty and student experience.' },
             ].map((row) => (
               <div key={row.label} className="space-y-1.5">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-slate-900">{row.label}</span>
-                  <span className="font-bold text-indigo-600">{row.weight}</span>
+                  <span className="font-semibold text-[#171717]">{row.label}</span>
+                  <span className="font-semibold tabular-nums text-indigo-600">{row.weight}</span>
                 </div>
-                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-neutral-200 rounded-full overflow-hidden">
                   <div className={`h-full ${row.color} rounded-full`} style={{ width: row.width }} />
                 </div>
-                <p className="text-xs text-slate-500">{row.desc}</p>
+                <p className="text-xs text-neutral-500">{row.desc}</p>
               </div>
             ))}
           </div>
@@ -1943,31 +1945,31 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
       </section>
 
       {/* Skill-Gap & Workspace Showcase */}
-      <section id="skill-gap" className="py-16 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
-          <div className="bg-white p-7 rounded-2xl border border-slate-200 space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+      <section id="skill-gap" className="py-16 bg-[#FAFAFA] border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6">
+          <div className="bg-white p-7 rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-4">
+            <div className="w-10 h-10 rounded-[10px] bg-amber-50 text-amber-700 flex items-center justify-center">
               <Target className="w-5 h-5" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">Real-Time Skill-Gap Detection</h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <h3 className="text-lg font-semibold text-[#171717]">Real-Time Skill-Gap Detection</h3>
+            <p className="text-sm text-neutral-600 leading-relaxed">
               As teammates join, CrewCove dynamically recalculates the union of your team&apos;s skills
               against project requirements—showing exact coverage gains before you even accept an applicant.
             </p>
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">
+            <div className="p-3.5 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA] text-xs font-medium text-neutral-700">
               Accepting <span className="text-indigo-600 font-semibold">{topCandidate.name}</span> increases{' '}
-              <span className="font-semibold">{flagship.title}</span> coverage from{' '}
-              <span className="text-amber-700 font-bold">{flagshipGap.coveragePercent}%</span> to{' '}
-              <span className="text-emerald-700 font-bold">{topMatch.projectedCoveragePercent}%</span>.
+              <span className="font-semibold text-[#171717]">{flagship.title}</span> coverage from{' '}
+              <span className="text-amber-700 font-semibold tabular-nums">{flagshipGap.coveragePercent}%</span> to{' '}
+              <span className="text-emerald-700 font-semibold tabular-nums">{topMatch.projectedCoveragePercent}%</span>.
             </div>
           </div>
 
-          <div className="bg-white p-7 rounded-2xl border border-slate-200 space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="bg-white p-7 rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-4">
+            <div className="w-10 h-10 rounded-[10px] bg-indigo-50 text-indigo-600 flex items-center justify-center">
               <FolderKanban className="w-5 h-5" />
             </div>
-            <h3 className="text-xl font-bold text-slate-900">Dedicated Team Workspaces</h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <h3 className="text-lg font-semibold text-[#171717]">Dedicated Team Workspaces</h3>
+            <p className="text-sm text-neutral-600 leading-relaxed">
               Every formed team unlocks a private collaboration workspace with a Kanban task board,
               milestone tracking, skill coverage overview, and chronological activity feed.
             </p>
@@ -1981,75 +1983,77 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
       </section>
 
       {/* Live Example Projects */}
-      <section id="projects" className="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900">Active Student Projects</h2>
-            <p className="text-slate-600 mt-1 text-sm">
-              Explore live demo projects currently recruiting teammates across 7 domains.
-            </p>
+      <section id="projects" className="py-16 lg:py-20 bg-white border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#171717]">Active Student Projects</h2>
+              <p className="text-neutral-600 mt-1 text-sm">
+                Explore live demo projects currently recruiting teammates across 7 domains.
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              onClick={() => {
+                enterDemoMode('stu-1');
+                navigate({ name: 'discover' });
+              }}
+            >
+              Browse All {openProjectsCount} Open Projects
+              <ArrowRight className="w-4 h-4" />
+            </Button>
           </div>
-          <Button
-            variant="outline"
-            onClick={() => {
-              enterDemoMode('stu-1');
-              navigate({ name: 'discover' });
-            }}
-          >
-            Browse All {openProjectsCount} Open Projects
-            <ArrowRight className="w-4 h-4" />
-          </Button>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {data.projects.slice(0, 3).map((proj) => {
-            const gap = analyzeSkillGap(proj, data.students);
-            return (
-              <div
-                key={proj.id}
-                onClick={() => {
-                  enterDemoMode('stu-1');
-                  navigate({ name: 'project-detail', projectId: proj.id });
-                }}
-                className="cursor-pointer group bg-white rounded-2xl border border-slate-200 p-6 hover:border-indigo-300 hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <Badge variant="indigo">{proj.domain}</Badge>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {proj.members.length}/{proj.teamSize} members
-                    </span>
+          <div className="grid md:grid-cols-3 gap-6">
+            {data.projects.slice(0, 3).map((proj) => {
+              const gap = analyzeSkillGap(proj, data.students);
+              return (
+                <div
+                  key={proj.id}
+                  onClick={() => {
+                    enterDemoMode('stu-1');
+                    navigate({ name: 'project-detail', projectId: proj.id });
+                  }}
+                  className="cursor-pointer group bg-white rounded-[12px] border border-[#EAEAEA] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-neutral-300 hover:shadow-[0_4px_12px_rgba(0,0,0,0.04)] transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <Badge variant="indigo">{proj.domain}</Badge>
+                      <span className="text-xs font-medium tabular-nums text-neutral-500">
+                        {proj.members.length}/{proj.teamSize} members
+                      </span>
+                    </div>
+                    <h3 className="text-base font-semibold text-[#171717] group-hover:text-indigo-600 transition-colors">
+                      {proj.title}
+                    </h3>
+                    <p className="text-xs text-neutral-600 mt-2 line-clamp-2 leading-relaxed">{proj.description}</p>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                    {proj.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-2 line-clamp-2">{proj.description}</p>
+                  <div className="mt-5 pt-4 border-t border-[#EAEAEA] space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-neutral-500">Skill Coverage</span>
+                      <span className="font-semibold tabular-nums text-[#171717]">{gap.coveragePercent}%</span>
+                    </div>
+                    <div className="h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                      <div className="h-full bg-indigo-600 rounded-full" style={{ width: `${gap.coveragePercent}%` }} />
+                    </div>
+                    {gap.missingSkills.length > 0 && (
+                      <p className="text-[11px] text-amber-700 font-medium">
+                        Needs: {gap.missingSkills.slice(0, 3).join(', ')}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <div className="mt-5 pt-4 border-t border-slate-100 space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500">Skill Coverage</span>
-                    <span className="font-semibold text-slate-900">{gap.coveragePercent}%</span>
-                  </div>
-                  <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-indigo-600 rounded-full" style={{ width: `${gap.coveragePercent}%` }} />
-                  </div>
-                  {gap.missingSkills.length > 0 && (
-                    <p className="text-[11px] text-amber-700 font-medium">
-                      Needs: {gap.missingSkills.slice(0, 3).join(', ')}
-                    </p>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Testimonials (Clearly Labeled Fictional Demo Profiles) */}
-      <section className="py-16 bg-slate-50 border-t border-slate-200">
+      <section className="py-16 bg-[#FAFAFA] border-b border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl font-bold text-slate-900">Built for Campus Builders</h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <h2 className="text-2xl font-semibold text-[#171717]">Built for Campus Builders</h2>
+            <p className="text-xs text-neutral-500 mt-1">
               Illustrative student stories using clearly labeled fictional demo profiles.
             </p>
           </div>
@@ -2074,11 +2078,11 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
                   'Having availability compatibility and a Kanban workspace in the same platform kept our remote FinTech team aligned all semester.',
               },
             ].map((t) => (
-              <div key={t.name} className="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
-                <p className="text-sm text-slate-600 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                <div className="pt-2 border-t border-slate-100">
-                  <div className="text-sm font-semibold text-slate-900">{t.name}</div>
-                  <div className="text-xs text-slate-500">{t.meta}</div>
+              <div key={t.name} className="bg-white p-6 rounded-[12px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3">
+                <p className="text-sm text-neutral-600 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
+                <div className="pt-3 border-t border-[#EAEAEA]">
+                  <div className="text-sm font-semibold text-[#171717]">{t.name}</div>
+                  <div className="text-xs text-neutral-500">{t.meta}</div>
                 </div>
               </div>
             ))}
@@ -2087,10 +2091,10 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
       </section>
 
       {/* Final CTA & Footer */}
-      <section className="bg-slate-900 text-white py-16">
-        <div className="max-w-4xl mx-auto px-4 text-center space-y-5">
-          <h2 className="text-3xl font-bold tracking-tight">Ready to build your next project team?</h2>
-          <p className="text-slate-300 text-sm max-w-xl mx-auto">
+      <section className="bg-white py-16 border-b border-[#EAEAEA]">
+        <div className="max-w-3xl mx-auto px-4 text-center space-y-5">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#171717]">Ready to build your next project team?</h2>
+          <p className="text-neutral-600 text-sm max-w-xl mx-auto leading-relaxed">
             Launch straight into Demo Mode with 16 realistic student profiles and 10 active projects, or
             create your own student profile.
           </p>
@@ -2102,7 +2106,6 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
             <Button
               size="lg"
               variant="outline"
-              className="bg-slate-800 border-slate-700 text-white hover:bg-slate-700"
               onClick={() => navigate({ name: 'register' })}
             >
               Create Student Account
@@ -2111,11 +2114,11 @@ const LandingPage: React.FC<{ onOpenBackendModal: () => void }> = ({ onOpenBacke
         </div>
       </section>
 
-      <footer className="bg-white border-t border-slate-200 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <footer className="bg-[#FAFAFA] py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <CrewCoveLogo size="sm" />
           <div className="flex items-center gap-5">
-            <button onClick={onOpenBackendModal} className="hover:text-slate-900 font-medium">
+            <button onClick={onOpenBackendModal} className="hover:text-[#171717] font-medium transition-colors">
               Backend / Supabase Status
             </button>
             <span>Demo Mode • Local Persistence</span>
@@ -2163,32 +2166,32 @@ const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FAFAFA] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-6">
         <button type="button" onClick={() => navigate({ name: 'landing' })} className="inline-block">
           <CrewCoveLogo size="lg" />
         </button>
-        <h2 className="mt-4 text-2xl font-bold text-slate-900">
+        <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#171717]">
           {mode === 'login' ? 'Sign in to CrewCove Demo' : 'Create a local demo profile'}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-neutral-600">
           {mode === 'login'
             ? 'Choose a seeded demo student or enter an existing demo email.'
             : 'Set up a local student profile to test matching and team workflows.'}
         </p>
       </div>
 
-      <div className="sm:mx-auto sm:w-full sm:max-w-md bg-white py-8 px-6 sm:px-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-        <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
-          <Database className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+      <div className="sm:mx-auto sm:w-full sm:max-w-md bg-white py-8 px-6 sm:px-8 rounded-[14px] border border-[#EAEAEA] shadow-[0_4px_16px_rgba(0,0,0,0.04)] space-y-5">
+        <div className="p-3.5 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA] text-xs text-neutral-700 flex items-start gap-2.5">
+          <Database className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <span>
-            <strong>Demo Mode Only:</strong> No passwords are collected or stored. Profiles are saved locally in this
-            browser&apos;s <code className="font-mono">localStorage</code> and are not production authentication.
+            <strong className="text-[#171717]">Demo Mode Only:</strong> No passwords are collected or stored. Profiles are saved locally in this
+            browser&apos;s <code className="font-mono text-[#171717]">localStorage</code> and are not production authentication.
           </span>
         </div>
 
         {error && (
-          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700 flex items-center gap-2">
+          <div className="p-3 rounded-[10px] bg-rose-50/80 border border-rose-200 text-xs font-medium text-rose-700 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             {error}
           </div>
@@ -2197,26 +2200,26 @@ const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'register' && (
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+              <label className="block text-xs font-semibold text-neutral-700 mb-1.5">Full Name</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Maya Krishnan"
-                className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition-colors"
                 required
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">Demo Student Email</label>
+            <label className="block text-xs font-semibold text-neutral-700 mb-1.5">Demo Student Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="aarav.sharma@demo.crewcove.edu"
-              className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition-colors"
               required
             />
           </div>
@@ -2228,10 +2231,10 @@ const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => {
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-[#EAEAEA]" />
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="px-2 bg-white text-slate-500">or launch a seeded demo persona</span>
+            <span className="px-2.5 bg-white text-neutral-500">or launch a seeded demo persona</span>
           </div>
         </div>
 
@@ -2241,18 +2244,18 @@ const AuthPage: React.FC<{ mode: 'login' | 'register' }> = ({ mode }) => {
               key={acct.id}
               type="button"
               onClick={() => enterDemoMode(acct.id)}
-              className="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition-colors flex items-center justify-between gap-3"
+              className="w-full text-left px-3.5 py-2.5 rounded-[10px] border border-[#EAEAEA] bg-white hover:border-neutral-300 hover:bg-[#FAFAFA] transition-colors flex items-center justify-between gap-3"
             >
               <div>
-                <div className="text-xs font-semibold text-slate-900">{acct.name}</div>
-                <div className="text-[11px] text-slate-500">{acct.role}</div>
+                <div className="text-xs font-semibold text-[#171717]">{acct.name}</div>
+                <div className="text-[11px] text-neutral-500">{acct.role}</div>
               </div>
-              <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
             </button>
           ))}
         </div>
 
-        <p className="text-center text-xs text-slate-600 pt-1">
+        <p className="text-center text-xs text-neutral-600 pt-1">
           {mode === 'login' ? (
             <>
               Want to test onboarding?{' '}
@@ -2363,10 +2366,10 @@ const OnboardingProfilePage: React.FC<{ isOnboarding?: boolean }> = ({ isOnboard
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
             {isOnboarding ? 'Complete Your Student Profile' : 'Edit Student Profile'}
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <p className="text-sm text-neutral-600 mt-0.5">
             Your skills, availability, and domains power CrewCove&apos;s deterministic matching engine.
           </p>
         </div>
@@ -2376,7 +2379,7 @@ const OnboardingProfilePage: React.FC<{ isOnboarding?: boolean }> = ({ isOnboard
       </div>
 
       {/* Stepper Tabs */}
-      <div className="grid grid-cols-3 gap-2 bg-slate-100 p-1 rounded-xl">
+      <div className="grid grid-cols-3 gap-2 bg-[#F5F5F5] border border-[#EAEAEA] p-1 rounded-[12px]">
         {[
           { num: 1, label: '1. Academics & Bio' },
           { num: 2, label: '2. Skills & Level' },
@@ -2385,10 +2388,10 @@ const OnboardingProfilePage: React.FC<{ isOnboarding?: boolean }> = ({ isOnboard
           <button
             key={s.num}
             onClick={() => setStep(s.num)}
-            className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all ${
+            className={`py-2 px-3 rounded-[9px] text-xs font-semibold transition-all ${
               step === s.num
-                ? 'bg-white text-indigo-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
+                : 'text-neutral-600 hover:text-[#171717]'
             }`}
           >
             {s.label}
@@ -2396,7 +2399,7 @@ const OnboardingProfilePage: React.FC<{ isOnboarding?: boolean }> = ({ isOnboard
         ))}
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+      <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-5">
         {step === 1 && (
           <div className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
@@ -2494,7 +2497,7 @@ const OnboardingProfilePage: React.FC<{ isOnboarding?: boolean }> = ({ isOnboard
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-2">Non-Technical Skills</label>
+              <label className="block text-xs font-semibold text-neutral-700 mb-2">Non-Technical Skills</label>
               <div className="flex flex-wrap gap-2">
                 {NON_TECH_SKILLS_LIST.map((skill) => {
                   const active = nonTechnicalSkills.includes(skill);
@@ -2505,8 +2508,8 @@ const OnboardingProfilePage: React.FC<{ isOnboarding?: boolean }> = ({ isOnboard
                       onClick={() => toggleItem(setNonTechnicalSkills, skill)}
                       className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                         active
-                          ? 'bg-violet-600 text-white border-violet-600'
-                          : 'bg-white text-slate-700 border-slate-200 hover:border-violet-300'
+                          ? 'bg-[#171717] text-white border-[#171717]'
+                          : 'bg-white text-neutral-700 border-[#EAEAEA] hover:border-neutral-300'
                       }`}
                     >
                       {skill}
@@ -2517,17 +2520,17 @@ const OnboardingProfilePage: React.FC<{ isOnboarding?: boolean }> = ({ isOnboard
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-2">Experience Level</label>
+              <label className="block text-xs font-semibold text-neutral-700 mb-2">Experience Level</label>
               <div className="grid grid-cols-3 gap-3">
                 {EXPERIENCE_LEVELS.map((lvl) => (
                   <button
                     key={lvl}
                     type="button"
                     onClick={() => setExperienceLevel(lvl)}
-                    className={`py-2.5 rounded-xl border text-xs font-semibold transition-colors ${
+                    className={`py-2.5 rounded-[10px] border text-xs font-semibold transition-colors ${
                       experienceLevel === lvl
-                        ? 'bg-indigo-50 border-indigo-500 text-indigo-700'
-                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                        ? 'bg-indigo-50/70 border-indigo-600 text-indigo-700'
+                        : 'bg-white border-[#EAEAEA] text-neutral-600 hover:bg-[#FAFAFA]'
                     }`}
                   >
                     {lvl}
@@ -2749,25 +2752,25 @@ const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Welcome & Profile Completion */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
             Welcome back, {currentUser.name.split(' ')[0]}
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-neutral-600 mt-1">
             {currentUser.college} • {currentUser.degree} ({currentUser.academicYear})
           </p>
         </div>
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <button
             onClick={() => navigate({ name: 'profile' })}
-            className="text-left p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition-colors min-w-[220px]"
+            className="text-left p-3 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA] hover:border-neutral-300 transition-colors min-w-[220px]"
           >
             <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
-              <span className="text-slate-700">Profile Completion</span>
-              <span className="text-indigo-600">{profilePct}%</span>
+              <span className="text-neutral-700">Profile Completion</span>
+              <span className="text-indigo-600 tabular-nums">{profilePct}%</span>
             </div>
-            <div className="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-neutral-200 rounded-full overflow-hidden">
               <div className="h-full bg-indigo-600 rounded-full" style={{ width: `${profilePct}%` }} />
             </div>
           </button>
@@ -2781,18 +2784,18 @@ const DashboardPage: React.FC = () => {
       {/* Summary Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Active Projects', value: myProjects.length, icon: FolderKanban, color: 'text-indigo-600 bg-indigo-50' },
-          { label: 'Created Projects', value: ownedProjects.length, icon: Briefcase, color: 'text-violet-600 bg-violet-50' },
-          { label: 'Pending Applications', value: pendingApps.length, icon: Clock, color: 'text-amber-600 bg-amber-50' },
-          { label: 'Open Tasks', value: myTasks.length, icon: ListTodo, color: 'text-emerald-600 bg-emerald-50' },
+          { label: 'Active Projects', value: myProjects.length, icon: FolderKanban },
+          { label: 'Created Projects', value: ownedProjects.length, icon: Briefcase },
+          { label: 'Pending Applications', value: pendingApps.length, icon: Clock },
+          { label: 'Open Tasks', value: myTasks.length, icon: ListTodo },
         ].map((stat) => (
-          <div key={stat.label} className="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-3.5">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${stat.color}`}>
-              <stat.icon className="w-5 h-5" />
+          <div key={stat.label} className="bg-white rounded-[12px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA] text-[#171717] flex items-center justify-center shrink-0">
+              <stat.icon className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-2xl font-bold text-slate-900">{stat.value}</div>
-              <div className="text-xs text-slate-500 font-medium">{stat.label}</div>
+              <div className="text-2xl font-semibold tabular-nums text-[#171717]">{stat.value}</div>
+              <div className="text-xs text-neutral-500 font-medium">{stat.label}</div>
             </div>
           </div>
         ))}
@@ -2802,11 +2805,11 @@ const DashboardPage: React.FC = () => {
         {/* Main Column */}
         <div className="lg:col-span-8 space-y-6">
           {/* Top Recommended Projects */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900">Recommended Projects for You</h2>
-                <p className="text-xs text-slate-500">Ranked by deterministic skill &amp; availability compatibility</p>
+                <h2 className="text-base font-semibold text-[#171717]">Recommended Projects for You</h2>
+                <p className="text-xs text-neutral-500">Ranked by deterministic skill &amp; availability compatibility</p>
               </div>
               <Button variant="ghost" size="sm" onClick={() => navigate({ name: 'discover' })}>
                 Explore All
@@ -2814,24 +2817,24 @@ const DashboardPage: React.FC = () => {
               </Button>
             </div>
             {recommendedProjects.length === 0 ? (
-              <p className="text-sm text-slate-500 py-4">No open projects available right now.</p>
+              <p className="text-sm text-neutral-500 py-4">No open projects available right now.</p>
             ) : (
               <div className="space-y-3">
                 {recommendedProjects.map(({ project, match }) => (
                   <div
                     key={project.id}
                     onClick={() => navigate({ name: 'project-detail', projectId: project.id })}
-                    className="cursor-pointer p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="cursor-pointer p-4 rounded-[12px] border border-[#EAEAEA] hover:border-neutral-300 hover:bg-[#FAFAFA] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-bold text-slate-900">{project.title}</span>
+                        <span className="text-sm font-semibold text-[#171717]">{project.title}</span>
                         <Badge variant="indigo">{project.domain}</Badge>
-                        <Badge variant="violet">{match.score}% Match</Badge>
+                        <Badge variant="neutral">{match.score}% Match</Badge>
                       </div>
-                      <p className="text-xs text-slate-600">{match.explanation}</p>
+                      <p className="text-xs text-neutral-600">{match.explanation}</p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 hidden sm:block" />
+                    <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0 hidden sm:block" />
                   </div>
                 ))}
               </div>
@@ -2840,32 +2843,32 @@ const DashboardPage: React.FC = () => {
 
           {/* Recommended Collaborators for Owned Projects */}
           {recommendedCollaborators.length > 0 && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+            <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-4">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-semibold text-[#171717]">
                   Suggested Teammates for &ldquo;{recommendedCollaborators[0].project.title}&rdquo;
                 </h2>
-                <p className="text-xs text-slate-500">Students who directly fill your team&apos;s missing skills</p>
+                <p className="text-xs text-neutral-500">Students who directly fill your team&apos;s missing skills</p>
               </div>
               <div className="grid sm:grid-cols-3 gap-3">
                 {recommendedCollaborators.map(({ student, project, match }) => (
                   <div
                     key={student.id}
                     onClick={() => navigate({ name: 'project-detail', projectId: project.id })}
-                    className="cursor-pointer p-4 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors space-y-2.5"
+                    className="cursor-pointer p-4 rounded-[12px] border border-[#EAEAEA] hover:border-neutral-300 hover:bg-[#FAFAFA] transition-colors space-y-2.5"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-semibold flex items-center justify-center">
                         {student.avatarInitials}
                       </div>
                       <Badge variant="emerald">{match.score}% Match</Badge>
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-slate-900">{student.name}</div>
-                      <div className="text-[11px] text-slate-500">{student.college}</div>
+                      <div className="text-sm font-semibold text-[#171717]">{student.name}</div>
+                      <div className="text-[11px] text-neutral-500">{student.college}</div>
                     </div>
                     {match.complementarySkills.length > 0 && (
-                      <div className="text-[11px] font-medium text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md">
+                      <div className="text-[11px] font-medium text-indigo-700 bg-indigo-50/70 border border-indigo-200/70 px-2 py-1 rounded-md">
                         Fills: {match.complementarySkills.join(', ')} (+{match.coverageGainPercent}%)
                       </div>
                     )}
@@ -2876,10 +2879,10 @@ const DashboardPage: React.FC = () => {
           )}
 
           {/* Active Projects & Team Workspaces */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-            <h2 className="text-base font-bold text-slate-900">My Active Teams &amp; Workspaces</h2>
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#171717]">My Active Teams &amp; Workspaces</h2>
             {myProjects.length === 0 ? (
-              <p className="text-sm text-slate-500">You haven&apos;t joined a project yet. Explore projects to apply!</p>
+              <p className="text-sm text-neutral-500">You haven&apos;t joined a project yet. Explore projects to apply!</p>
             ) : (
               <div className="grid sm:grid-cols-2 gap-3">
                 {myProjects.map((proj) => {
@@ -2888,14 +2891,14 @@ const DashboardPage: React.FC = () => {
                   return (
                     <div
                       key={proj.id}
-                      className="p-4 rounded-xl border border-slate-200 flex flex-col justify-between gap-3"
+                      className="p-4 rounded-[12px] border border-[#EAEAEA] flex flex-col justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold text-slate-900">{proj.title}</span>
+                          <span className="text-sm font-semibold text-[#171717]">{proj.title}</span>
                           <Badge variant={proj.status === 'Open' ? 'emerald' : 'neutral'}>{proj.status}</Badge>
                         </div>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-neutral-500 mt-0.5">
                           Role: {member?.role} • Skill Coverage: {gap.coveragePercent}%
                         </p>
                       </div>
@@ -2926,21 +2929,21 @@ const DashboardPage: React.FC = () => {
         {/* Right Sidebar Column */}
         <div className="lg:col-span-4 space-y-6">
           {/* Pending Applications */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">My Applications</h2>
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#171717]">My Applications</h2>
             {myApps.length === 0 ? (
-              <p className="text-xs text-slate-500">No applications submitted yet.</p>
+              <p className="text-xs text-neutral-500">No applications submitted yet.</p>
             ) : (
               <div className="space-y-2.5">
                 {myApps.map((app) => {
                   const proj = data.projects.find((p) => p.id === app.projectId);
                   if (!proj) return null;
                   return (
-                    <div key={app.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div key={app.id} className="p-3 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA] space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <button
                           onClick={() => navigate({ name: 'project-detail', projectId: proj.id })}
-                          className="text-xs font-bold text-slate-900 hover:text-indigo-600 text-left"
+                          className="text-xs font-semibold text-[#171717] hover:text-indigo-600 text-left"
                         >
                           {proj.title}
                         </button>
@@ -2956,7 +2959,7 @@ const DashboardPage: React.FC = () => {
                           {app.status}
                         </Badge>
                       </div>
-                      <div className="flex items-center justify-between text-[11px] text-slate-500">
+                      <div className="flex items-center justify-between text-[11px] text-neutral-500">
                         <span>Role: {app.role}</span>
                         {app.status === 'Pending' && (
                           <button
@@ -2975,10 +2978,10 @@ const DashboardPage: React.FC = () => {
           </div>
 
           {/* Upcoming Tasks */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">My Upcoming Tasks</h2>
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-[#171717]">My Upcoming Tasks</h2>
             {myTasks.length === 0 ? (
-              <p className="text-xs text-slate-500">All caught up! No pending tasks assigned.</p>
+              <p className="text-xs text-neutral-500">All caught up! No pending tasks assigned.</p>
             ) : (
               <div className="space-y-2">
                 {myTasks.slice(0, 4).map((task) => {
@@ -2987,12 +2990,12 @@ const DashboardPage: React.FC = () => {
                     <div
                       key={task.id}
                       onClick={() => navigate({ name: 'workspace', projectId: task.projectId })}
-                      className="cursor-pointer p-3 rounded-xl border border-slate-200 hover:border-indigo-300 transition-colors"
+                      className="cursor-pointer p-3 rounded-[10px] border border-[#EAEAEA] hover:border-neutral-300 hover:bg-[#FAFAFA] transition-colors"
                     >
-                      <div className="text-xs font-semibold text-slate-900">{task.title}</div>
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+                      <div className="text-xs font-semibold text-[#171717]">{task.title}</div>
+                      <div className="flex items-center justify-between text-[11px] text-neutral-500 mt-1">
                         <span>{proj?.title}</span>
-                        <span className="inline-flex items-center gap-1">
+                        <span className="inline-flex items-center gap-1 tabular-nums">
                           <Calendar className="w-3 h-3" />
                           {task.deadline}
                         </span>
@@ -3005,9 +3008,9 @@ const DashboardPage: React.FC = () => {
           </div>
 
           {/* Recent Notifications */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900">Recent Notifications</h2>
+              <h2 className="text-sm font-semibold text-[#171717]">Recent Notifications</h2>
               <button
                 onClick={() => navigate({ name: 'notifications' })}
                 className="text-xs font-medium text-indigo-600 hover:underline"
@@ -3016,19 +3019,19 @@ const DashboardPage: React.FC = () => {
               </button>
             </div>
             {myNotifs.length === 0 ? (
-              <p className="text-xs text-slate-500">No notifications yet.</p>
+              <p className="text-xs text-neutral-500">No notifications yet.</p>
             ) : (
               <div className="space-y-2">
                 {myNotifs.map((n) => (
                   <div
                     key={n.id}
                     onClick={() => n.linkRoute && navigate(n.linkRoute)}
-                    className={`cursor-pointer p-3 rounded-xl border text-xs ${
-                      n.read ? 'bg-white border-slate-100' : 'bg-indigo-50/40 border-indigo-200'
+                    className={`cursor-pointer p-3 rounded-[10px] border text-xs ${
+                      n.read ? 'bg-white border-[#EAEAEA]' : 'bg-indigo-50/40 border-indigo-200/80'
                     }`}
                   >
-                    <div className="font-semibold text-slate-900">{n.title}</div>
-                    <p className="text-slate-600 mt-0.5 line-clamp-2">{n.message}</p>
+                    <div className="font-semibold text-[#171717]">{n.title}</div>
+                    <p className="text-neutral-600 mt-0.5 line-clamp-2">{n.message}</p>
                   </div>
                 ))}
               </div>
@@ -3106,8 +3109,8 @@ const DiscoverPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Discover Projects</h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">Discover Projects</h1>
+          <p className="text-sm text-neutral-600 mt-0.5">
             Find teams that need your exact skills. Compatibility scores update live.
           </p>
         </div>
@@ -3118,21 +3121,21 @@ const DiscoverPage: React.FC = () => {
       </div>
 
       {/* Search & Filters */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-4">
+      <div className="bg-white rounded-[12px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-4 space-y-4">
         <div className="flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by project title, description, or skill (e.g., Machine Learning)..."
-              className="w-full pl-10 pr-4 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full pl-10 pr-4 py-2 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600"
             />
           </div>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white font-medium text-slate-700"
+            className="px-3 py-2 text-sm rounded-[10px] border border-[#EAEAEA] bg-white font-medium text-[#171717]"
           >
             <option value="match">Sort: Best Match %</option>
             <option value="newest">Sort: Newest</option>
@@ -3145,7 +3148,7 @@ const DiscoverPage: React.FC = () => {
           <select
             value={domainFilter}
             onChange={(e) => setDomainFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-white"
+            className="px-3 py-1.5 text-xs rounded-[8px] border border-[#EAEAEA] bg-white text-neutral-700"
           >
             <option value="All">All Domains</option>
             {DOMAINS.map((d) => (
@@ -3158,7 +3161,7 @@ const DiscoverPage: React.FC = () => {
           <select
             value={skillFilter}
             onChange={(e) => setSkillFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-white"
+            className="px-3 py-1.5 text-xs rounded-[8px] border border-[#EAEAEA] bg-white text-neutral-700"
           >
             <option value="All">All Skills</option>
             <optgroup label="Technical Skills">
@@ -3180,7 +3183,7 @@ const DiscoverPage: React.FC = () => {
           <select
             value={expFilter}
             onChange={(e) => setExpFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-white"
+            className="px-3 py-1.5 text-xs rounded-[8px] border border-[#EAEAEA] bg-white text-neutral-700"
           >
             <option value="All">All Levels</option>
             {EXPERIENCE_LEVELS.map((l) => (
@@ -3193,7 +3196,7 @@ const DiscoverPage: React.FC = () => {
           <select
             value={modeFilter}
             onChange={(e) => setModeFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-white"
+            className="px-3 py-1.5 text-xs rounded-[8px] border border-[#EAEAEA] bg-white text-neutral-700"
           >
             <option value="All">All Modes</option>
             {COLLAB_MODES.map((m) => (
@@ -3203,12 +3206,12 @@ const DiscoverPage: React.FC = () => {
             ))}
           </select>
 
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer col-span-2 sm:col-span-1">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-neutral-700 cursor-pointer col-span-2 sm:col-span-1">
             <input
               type="checkbox"
               checked={openOnly}
               onChange={(e) => setOpenOnly(e.target.checked)}
-              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded border-neutral-300 text-indigo-600 focus:ring-indigo-500"
             />
             Open Spots Only
           </label>
@@ -3216,16 +3219,16 @@ const DiscoverPage: React.FC = () => {
       </div>
 
       {/* Results Count */}
-      <div className="text-xs font-medium text-slate-500">
+      <div className="text-xs font-medium text-neutral-500">
         Showing {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
       </div>
 
       {/* Grid or Empty State */}
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
-          <Compass className="w-10 h-10 text-slate-300 mx-auto" />
-          <h3 className="text-base font-bold text-slate-900">No matching projects found</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+        <div className="bg-white rounded-[14px] border border-[#EAEAEA] p-12 text-center space-y-3">
+          <Compass className="w-10 h-10 text-neutral-300 mx-auto" />
+          <h3 className="text-base font-semibold text-[#171717]">No matching projects found</h3>
+          <p className="text-xs text-neutral-500 max-w-sm mx-auto">
             Try adjusting your skill, domain, or open-spots filters to discover more student teams.
           </p>
           <Button variant="outline" size="sm" onClick={clearFilters}>
@@ -3240,22 +3243,22 @@ const DiscoverPage: React.FC = () => {
               <div
                 key={project.id}
                 onClick={() => navigate({ name: 'project-detail', projectId: project.id })}
-                className="cursor-pointer group bg-white rounded-2xl border border-slate-200 p-5 hover:border-indigo-300 hover:shadow-md transition-all flex flex-col justify-between gap-4"
+                className="cursor-pointer group bg-white rounded-[12px] border border-[#EAEAEA] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-neutral-300 hover:shadow-[0_4px_12px_rgba(0,0,0,0.04)] transition-all flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="indigo">{project.domain}</Badge>
                     {match && (
-                      <Badge variant={match.score >= 80 ? 'emerald' : match.score >= 60 ? 'violet' : 'neutral'}>
+                      <Badge variant={match.score >= 80 ? 'emerald' : match.score >= 60 ? 'indigo' : 'neutral'}>
                         {match.score}% Match
                       </Badge>
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-base font-semibold text-[#171717] group-hover:text-indigo-600 transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">{project.description}</p>
+                    <p className="text-xs text-neutral-600 mt-1 line-clamp-2 leading-relaxed">{project.description}</p>
                   </div>
 
                   {/* Required Skills Preview */}
@@ -3267,8 +3270,8 @@ const DiscoverPage: React.FC = () => {
                           key={sk}
                           className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${
                             isMissing
-                              ? 'bg-amber-50 text-amber-800 border-amber-200'
-                              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              ? 'bg-amber-50/70 text-amber-800 border-amber-200/80'
+                              : 'bg-[#FAFAFA] text-neutral-700 border-[#EAEAEA]'
                           }`}
                         >
                           {sk}
@@ -3278,18 +3281,18 @@ const DiscoverPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1">
+                <div className="pt-3 border-t border-[#EAEAEA] space-y-2.5">
+                  <div className="flex items-center justify-between text-xs text-neutral-500">
+                    <span className="inline-flex items-center gap-1 tabular-nums">
                       <Users className="w-3.5 h-3.5" />
                       {project.members.length}/{project.teamSize} members
                     </span>
                     <span>{project.collaborationMode}</span>
-                    <span>{project.weeklyCommitment}h/wk</span>
+                    <span className="tabular-nums">{project.weeklyCommitment}h/wk</span>
                   </div>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-500">Owner: {owner?.name}</span>
-                    <span className="font-semibold text-indigo-600">
+                    <span className="text-neutral-500">Owner: {owner?.name}</span>
+                    <span className="font-semibold tabular-nums text-indigo-600">
                       {gap.coveragePercent}% Skill Coverage
                     </span>
                   </div>
@@ -3384,14 +3387,14 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
       {/* Back Button */}
       <button
         onClick={() => navigate({ name: 'discover' })}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 hover:text-[#171717] transition-colors"
       >
         <ChevronLeft className="w-4 h-4" />
         Back to Projects
       </button>
 
       {/* Header Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+      <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -3400,8 +3403,8 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
               <Badge variant="neutral">{project.experienceLevel}</Badge>
               <Badge variant="neutral">{project.collaborationMode}</Badge>
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">{project.title}</h1>
-            <p className="text-sm text-slate-600 max-w-3xl">{project.description}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">{project.title}</h1>
+            <p className="text-sm text-neutral-600 max-w-3xl leading-relaxed">{project.description}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -3462,24 +3465,24 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
         </div>
 
         {/* Metadata Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#EAEAEA] text-xs">
           <div>
-            <span className="text-slate-500 block">Team Capacity</span>
-            <span className="font-bold text-slate-900 text-sm">
+            <span className="text-neutral-500 block">Team Capacity</span>
+            <span className="font-semibold tabular-nums text-[#171717] text-sm">
               {project.members.length} / {project.teamSize} Members
             </span>
           </div>
           <div>
-            <span className="text-slate-500 block">Weekly Commitment</span>
-            <span className="font-bold text-slate-900 text-sm">{project.weeklyCommitment} hrs / week</span>
+            <span className="text-neutral-500 block">Weekly Commitment</span>
+            <span className="font-semibold tabular-nums text-[#171717] text-sm">{project.weeklyCommitment} hrs / week</span>
           </div>
           <div>
-            <span className="text-slate-500 block">Target Deadline</span>
-            <span className="font-bold text-slate-900 text-sm">{project.deadline}</span>
+            <span className="text-neutral-500 block">Target Deadline</span>
+            <span className="font-semibold tabular-nums text-[#171717] text-sm">{project.deadline}</span>
           </div>
           <div>
-            <span className="text-slate-500 block">Your Match Score</span>
-            <span className="font-bold text-indigo-600 text-sm">{myMatch.score}% Compatible</span>
+            <span className="text-neutral-500 block">Your Match Score</span>
+            <span className="font-semibold tabular-nums text-indigo-600 text-sm">{myMatch.score}% Compatible</span>
           </div>
         </div>
       </div>
@@ -3488,35 +3491,35 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
       <div className="grid lg:grid-cols-12 gap-6">
         <div className="lg:col-span-8 space-y-6">
           {/* SKILL-GAP ANALYSIS CARD (Core Differentiator) */}
-          <div className="bg-white rounded-2xl border border-indigo-200/80 shadow-sm p-6 space-y-5">
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 mb-1">
                   <Target className="w-4 h-4" />
                   Live Skill-Gap Analysis
                 </div>
-                <h2 className="text-lg font-bold text-slate-900">Team Skill Coverage</h2>
+                <h2 className="text-lg font-semibold text-[#171717]">Team Skill Coverage</h2>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-3xl font-extrabold text-indigo-600">{gap.coveragePercent}%</span>
-                <span className="text-xs text-slate-500 font-medium">
+                <span className="text-3xl font-semibold tabular-nums text-indigo-600">{gap.coveragePercent}%</span>
+                <span className="text-xs text-neutral-500 font-medium tabular-nums">
                   ({gap.coveredSkills.length}/{gap.allRequiredSkills.length} skills)
                 </span>
               </div>
             </div>
 
-            <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div className="h-2 bg-neutral-100 rounded-full overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-500 ${
-                  gap.coveragePercent === 100 ? 'bg-emerald-500' : 'bg-indigo-600'
+                className={`h-full rounded-full transition-all duration-300 ${
+                  gap.coveragePercent === 100 ? 'bg-emerald-600' : 'bg-indigo-600'
                 }`}
                 style={{ width: `${gap.coveragePercent}%` }}
               />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
-                <div className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+              <div className="p-4 rounded-[12px] bg-[#FAFAFA] border border-[#EAEAEA] space-y-2.5">
+                <div className="text-xs font-semibold text-[#171717] flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   Covered Skills ({gap.coveredSkills.length})
                 </div>
@@ -3524,19 +3527,19 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                   {gap.coveredSkills.map((sk) => (
                     <span
                       key={sk}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-medium text-emerald-800"
+                      className="px-2.5 py-1 rounded-md bg-white border border-[#EAEAEA] text-xs font-medium text-neutral-700"
                     >
                       {sk}
                     </span>
                   ))}
                   {gap.coveredSkills.length === 0 && (
-                    <span className="text-xs text-slate-500">None covered yet.</span>
+                    <span className="text-xs text-neutral-500">None covered yet.</span>
                   )}
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
-                <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+              <div className="p-4 rounded-[12px] bg-[#FAFAFA] border border-[#EAEAEA] space-y-2.5">
+                <div className="text-xs font-semibold text-[#171717] flex items-center gap-1.5">
                   <AlertCircle className="w-4 h-4 text-amber-600" />
                   Missing Skills ({gap.missingSkills.length})
                 </div>
@@ -3545,7 +3548,7 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                     gap.missingSkills.map((sk) => (
                       <span
                         key={sk}
-                        className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-medium text-amber-900"
+                        className="px-2.5 py-1 rounded-md bg-white border border-amber-200 text-xs font-medium text-amber-800"
                       >
                         {sk}
                       </span>
@@ -3561,27 +3564,27 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
 
             {/* Suggested Collaborators */}
             {!isFull && project.status === 'Open' && (
-              <div className="pt-3 border-t border-slate-100 space-y-3">
-                <h3 className="text-sm font-bold text-slate-900">
+              <div className="pt-3 border-t border-[#EAEAEA] space-y-3">
+                <h3 className="text-sm font-semibold text-[#171717]">
                   Top Suggested Collaborators (Ranked by Matching Engine)
                 </h3>
                 <div className="space-y-2.5">
                   {suggestedCollaborators.map(({ student, match }) => (
                     <div
                       key={student.id}
-                      className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-3.5 rounded-[12px] bg-[#FAFAFA] border border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="w-9 h-9 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-9 h-9 rounded-full bg-indigo-600 text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
                           {student.avatarInitials}
                         </div>
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-sm font-bold text-slate-900">{student.name}</span>
-                            <Badge variant="violet">{match.score}% Match</Badge>
-                            <span className="text-xs text-slate-500">{student.college}</span>
+                            <span className="text-sm font-semibold text-[#171717]">{student.name}</span>
+                            <Badge variant="indigo">{match.score}% Match</Badge>
+                            <span className="text-xs text-neutral-500">{student.college}</span>
                           </div>
-                          <p className="text-xs text-slate-600 mt-0.5">
+                          <p className="text-xs text-neutral-600 mt-0.5">
                             {match.complementarySkills.length > 0 ? (
                               <span className="text-indigo-700 font-medium">
                                 Covers missing {match.complementarySkills.join(', ')} (+{match.coverageGainPercent}%
@@ -3593,7 +3596,7 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                           </p>
                         </div>
                       </div>
-                      <div className="text-[11px] text-slate-500 shrink-0">
+                      <div className="text-[11px] text-neutral-500 shrink-0 tabular-nums">
                         {student.weeklyHours}h/wk • {student.experienceLevel}
                       </div>
                     </div>
@@ -3604,11 +3607,11 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
           </div>
 
           {/* Problem Statement */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-            <h2 className="text-base font-bold text-slate-900">Problem Statement</h2>
-            <p className="text-sm text-slate-600 leading-relaxed">{project.problemStatement}</p>
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-3">
+            <h2 className="text-base font-semibold text-[#171717]">Problem Statement</h2>
+            <p className="text-sm text-neutral-600 leading-relaxed">{project.problemStatement}</p>
             <div className="pt-2">
-              <span className="text-xs font-semibold text-slate-700 block mb-1.5">Open / Required Roles</span>
+              <span className="text-xs font-semibold text-neutral-700 block mb-1.5">Open / Required Roles</span>
               <div className="flex flex-wrap gap-2">
                 {project.requiredRoles.map((r) => (
                   <Badge key={r} variant="neutral">
@@ -3621,20 +3624,20 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
 
           {/* Applications Management (Owner Only) */}
           {isOwner && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+            <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-semibold text-[#171717]">
                     Incoming Applications ({projectApps.length})
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-neutral-500">
                     Accepting an applicant immediately adds them to the team and recalculates skill coverage.
                   </p>
                 </div>
               </div>
 
               {projectApps.length === 0 ? (
-                <p className="text-sm text-slate-500 py-2">No applications received yet.</p>
+                <p className="text-sm text-neutral-500 py-2">No applications received yet.</p>
               ) : (
                 <div className="space-y-3">
                   {projectApps.map((app) => {
@@ -3644,16 +3647,16 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                     return (
                       <div
                         key={app.id}
-                        className="p-4 rounded-xl border border-slate-200 space-y-3"
+                        className="p-4 rounded-[12px] border border-[#EAEAEA] space-y-3"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
+                            <div className="w-9 h-9 rounded-full bg-[#171717] text-white text-xs font-semibold flex items-center justify-center">
                               {applicant.avatarInitials}
                             </div>
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-sm font-bold text-slate-900">{applicant.name}</span>
+                                <span className="text-sm font-semibold text-[#171717]">{applicant.name}</span>
                                 <Badge variant="indigo">{appMatch.score}% Match</Badge>
                                 <Badge
                                   variant={
@@ -3667,8 +3670,8 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                                   {app.status}
                                 </Badge>
                               </div>
-                              <div className="text-xs text-slate-500">
-                                Applying for <span className="font-semibold text-slate-700">{app.role}</span> •{' '}
+                              <div className="text-xs text-neutral-500">
+                                Applying for <span className="font-semibold text-neutral-700">{app.role}</span> •{' '}
                                 {applicant.college}
                               </div>
                             </div>
@@ -3699,7 +3702,7 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                           )}
                         </div>
 
-                        <p className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p className="text-xs text-neutral-600 bg-[#FAFAFA] p-3 rounded-[10px] border border-[#EAEAEA]">
                           &ldquo;{app.pitch}&rdquo;
                         </p>
 
@@ -3723,8 +3726,8 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
         {/* Right Column: Team Roster & Compatibility Breakdown */}
         <div className="lg:col-span-4 space-y-6">
           {/* Team Roster */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-[#171717]">
               Current Team ({project.members.length}/{project.teamSize})
             </h2>
             <div className="space-y-3">
@@ -3732,23 +3735,23 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                 const stu = data.students.find((s) => s.id === m.studentId);
                 if (!stu) return null;
                 return (
-                  <div key={m.studentId} className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div key={m.studentId} className="p-3 rounded-[10px] bg-[#FAFAFA] border border-[#EAEAEA] space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-semibold flex items-center justify-center">
                           {stu.avatarInitials}
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-900">
+                          <div className="text-xs font-semibold text-[#171717]">
                             {stu.name} {m.isOwner && <span className="text-indigo-600">(Owner)</span>}
                           </div>
-                          <div className="text-[11px] text-slate-500">{m.role}</div>
+                          <div className="text-[11px] text-neutral-500">{m.role}</div>
                         </div>
                       </div>
                       {isOwner && !m.isOwner && (
                         <button
                           onClick={() => setConfirmRemove(m.studentId)}
-                          className="text-slate-400 hover:text-rose-600 p-1"
+                          className="text-neutral-400 hover:text-rose-600 p-1 transition-colors"
                           title="Remove member"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -3759,7 +3762,7 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                       {stu.technicalSkills.slice(0, 4).map((sk) => (
                         <span
                           key={sk}
-                          className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-medium text-slate-600"
+                          className="px-2 py-0.5 rounded bg-white border border-[#EAEAEA] text-[10px] font-medium text-neutral-600"
                         >
                           {sk}
                         </span>
@@ -3773,13 +3776,13 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
 
           {/* Your Match Breakdown */}
           {!isMember && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-5 space-y-3.5">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-slate-900">Your Compatibility</h2>
-                <Badge variant="violet">{myMatch.score}%</Badge>
+                <h2 className="text-sm font-semibold text-[#171717]">Your Compatibility</h2>
+                <Badge variant="indigo">{myMatch.score}%</Badge>
               </div>
-              <p className="text-xs text-slate-600">{myMatch.explanation}</p>
-              <div className="space-y-2 pt-2 border-t border-slate-100 text-xs">
+              <p className="text-xs text-neutral-600 leading-relaxed">{myMatch.explanation}</p>
+              <div className="space-y-2.5 pt-2 border-t border-[#EAEAEA] text-xs">
                 {[
                   { label: 'Required Skills (40%)', val: myMatch.breakdown.requiredOverlap, max: 40 },
                   { label: 'Complementary Gap Fill (25%)', val: myMatch.breakdown.complementaryCoverage, max: 25 },
@@ -3787,11 +3790,19 @@ const ProjectDetailPage: React.FC<{ projectId: string }> = ({ projectId }) => {
                   { label: 'Domain & Interests (10%)', val: myMatch.breakdown.interestAlignment, max: 10 },
                   { label: 'Experience Fit (5%)', val: myMatch.breakdown.experienceMatch, max: 5 },
                 ].map((b) => (
-                  <div key={b.label} className="flex items-center justify-between">
-                    <span className="text-slate-600">{b.label}</span>
-                    <span className="font-semibold text-slate-900">
-                      {b.val}/{b.max}
-                    </span>
+                  <div key={b.label} className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-neutral-600">{b.label}</span>
+                      <span className="font-semibold tabular-nums text-[#171717]">
+                        {b.val}/{b.max}
+                      </span>
+                    </div>
+                    <div className="h-1 bg-neutral-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-indigo-600 rounded-full"
+                        style={{ width: `${Math.round((b.val / b.max) * 100)}%` }}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -3964,47 +3975,47 @@ const CreateEditProjectPage: React.FC<{ editProjectId?: string }> = ({ editProje
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
           {existing ? 'Edit Project' : 'Create a New Project'}
         </h1>
-        <p className="text-sm text-slate-600 mt-0.5">
+        <p className="text-sm text-neutral-600 mt-0.5">
           Define your required skills and team capacity so CrewCove can match the right collaborators.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 space-y-5">
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">Project Title *</label>
+            <label className="block text-xs font-semibold text-neutral-700 mb-1.5">Project Title *</label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Campus Solar Microgrid Optimizer"
-              className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-200"
+              className="w-full px-3.5 py-2 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600"
               required
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">Short Description *</label>
+            <label className="block text-xs font-semibold text-neutral-700 mb-1.5">Short Description *</label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Concise summary of what your team is building..."
-              className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-200"
+              className="w-full px-3.5 py-2 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600"
               required
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">Problem Statement *</label>
+            <label className="block text-xs font-semibold text-neutral-700 mb-1.5">Problem Statement *</label>
             <textarea
               rows={3}
               value={problemStatement}
               onChange={(e) => setProblemStatement(e.target.value)}
               placeholder="What real-world problem does this solve?"
-              className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-200"
+              className="w-full px-3.5 py-2 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600"
               required
             />
           </div>
@@ -4118,7 +4129,7 @@ const CreateEditProjectPage: React.FC<{ editProjectId?: string }> = ({ editProje
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-2">
+          <label className="block text-xs font-semibold text-neutral-700 mb-2">
             Required Non-Technical Skills ({requiredNonTechSkills.length} selected)
           </label>
           <div className="flex flex-wrap gap-1.5">
@@ -4131,8 +4142,8 @@ const CreateEditProjectPage: React.FC<{ editProjectId?: string }> = ({ editProje
                   onClick={() => toggleArr(setRequiredNonTechSkills, sk)}
                   className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
                     active
-                      ? 'bg-violet-600 text-white border-violet-600'
-                      : 'bg-white text-slate-700 border-slate-200 hover:border-violet-300'
+                      ? 'bg-[#171717] text-white border-[#171717]'
+                      : 'bg-white text-neutral-700 border-[#EAEAEA] hover:border-neutral-300'
                   }`}
                 >
                   {sk}
@@ -4143,17 +4154,17 @@ const CreateEditProjectPage: React.FC<{ editProjectId?: string }> = ({ editProje
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-2">Availability Requirements</label>
+          <label className="block text-xs font-semibold text-neutral-700 mb-2">Availability Requirements</label>
           <div className="flex flex-wrap gap-2">
             {SCHEDULES_LIST.map((sch) => (
               <button
                 key={sch}
                 type="button"
                 onClick={() => toggleArr(setAvailabilityRequirements, sch)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium border ${
+                className={`px-3 py-1 rounded-[8px] text-xs font-medium border transition-colors ${
                   availabilityRequirements.includes(sch)
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-white text-slate-600 border-slate-200'
+                    ? 'bg-[#171717] text-white border-[#171717]'
+                    : 'bg-white text-neutral-600 border-[#EAEAEA] hover:border-neutral-300'
                 }`}
               >
                 {sch}
@@ -4163,17 +4174,17 @@ const CreateEditProjectPage: React.FC<{ editProjectId?: string }> = ({ editProje
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+          <label className="block text-xs font-semibold text-neutral-700 mb-1.5">
             Required Roles (comma separated)
           </label>
           <input
             value={rolesInput}
             onChange={(e) => setRolesInput(e.target.value)}
-            className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-200"
+            className="w-full px-3.5 py-2 text-sm rounded-[10px] border border-[#EAEAEA] bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600"
           />
         </div>
 
-        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+        <div className="flex justify-end gap-3 pt-4 border-t border-[#EAEAEA]">
           <Button type="button" variant="outline" onClick={() => navigate({ name: 'dashboard' })}>
             Cancel
           </Button>
@@ -4301,13 +4312,13 @@ const WorkspacePage: React.FC<{ projectId: string }> = ({ projectId }) => {
   return (
     <div className="space-y-6">
       {/* Workspace Header */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Badge variant="indigo">Team Workspace</Badge>
-            <span className="text-xs text-slate-500">{project.members.length} members</span>
+            <span className="text-xs text-neutral-500 tabular-nums">{project.members.length} members</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">{project.title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">{project.title}</h1>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -4325,7 +4336,7 @@ const WorkspacePage: React.FC<{ projectId: string }> = ({ projectId }) => {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+      <div className="flex flex-wrap gap-2 border-b border-[#EAEAEA] pb-2">
         {[
           { id: 'tasks', label: `Task Board (${tasks.length})`, icon: ListTodo },
           { id: 'overview', label: 'Overview & Skills', icon: Layers },
@@ -4335,10 +4346,10 @@ const WorkspacePage: React.FC<{ projectId: string }> = ({ projectId }) => {
           <button
             key={t.id}
             onClick={() => setTab(t.id as typeof tab)}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] text-xs font-semibold transition-colors ${
               tab === t.id
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                ? 'bg-[#171717] text-white'
+                : 'text-neutral-600 hover:bg-neutral-100 hover:text-[#171717]'
             }`}
           >
             <t.icon className="w-3.5 h-3.5" />
@@ -4352,10 +4363,19 @@ const WorkspacePage: React.FC<{ projectId: string }> = ({ projectId }) => {
         <div className="grid md:grid-cols-3 gap-5">
           {(['To Do', 'In Progress', 'Completed'] as TaskStatus[]).map((col) => {
             const colTasks = tasks.filter((t) => t.status === col);
+            const dotColor =
+              col === 'Completed'
+                ? 'bg-emerald-600'
+                : col === 'In Progress'
+                ? 'bg-indigo-600'
+                : 'bg-neutral-400';
             return (
-              <div key={col} className="bg-slate-100/70 rounded-2xl border border-slate-200 p-4 space-y-3">
+              <div key={col} className="bg-[#F5F5F5] rounded-[12px] border border-[#EAEAEA] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700">{col}</span>
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-700">
+                    <span className={`w-2 h-2 rounded-full ${dotColor}`} />
+                    {col}
+                  </span>
                   <Badge variant="neutral">{colTasks.length}</Badge>
                 </div>
                 <div className="space-y-3">
@@ -4364,7 +4384,7 @@ const WorkspacePage: React.FC<{ projectId: string }> = ({ projectId }) => {
                     return (
                       <div
                         key={task.id}
-                        className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3"
+                        className="bg-white rounded-[10px] border border-[#EAEAEA] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="text-sm font-semibold text-slate-900 leading-snug">{task.title}</h4>
@@ -4651,21 +4671,23 @@ const NotificationsPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Notifications</h1>
-          <p className="text-sm text-slate-600 mt-0.5">
-            Applications, team updates, and task assignments.
-          </p>
+      <div>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">Notifications</h1>
+            <p className="text-sm text-neutral-600 mt-0.5">
+              Applications, team updates, and task assignments.
+            </p>
+          </div>
+          <Button variant="outline" size="sm" onClick={markAllNotificationsRead}>
+            Mark all as read
+          </Button>
         </div>
-        <Button variant="outline" size="sm" onClick={markAllNotificationsRead}>
-          Mark all as read
-        </Button>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
+      <div className="bg-white rounded-[14px] border border-[#EAEAEA] shadow-[0_1px_2px_rgba(0,0,0,0.03)] divide-y divide-[#EAEAEA]">
         {list.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-500">No notifications yet.</div>
+          <div className="p-10 text-center text-sm text-neutral-500">No notifications yet.</div>
         ) : (
           list.map((n) => (
             <div
@@ -4674,19 +4696,19 @@ const NotificationsPage: React.FC = () => {
                 markNotificationRead(n.id);
                 if (n.linkRoute) navigate(n.linkRoute);
               }}
-              className={`cursor-pointer p-4 flex items-start justify-between gap-4 hover:bg-slate-50 transition-colors ${
+              className={`cursor-pointer p-4 flex items-start justify-between gap-4 hover:bg-[#FAFAFA] transition-colors ${
                 !n.read ? 'bg-indigo-50/30' : ''
               }`}
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   {!n.read && <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0" />}
-                  <span className="text-sm font-semibold text-slate-900">{n.title}</span>
+                  <span className="text-sm font-semibold text-[#171717]">{n.title}</span>
                 </div>
-                <p className="text-xs text-slate-600">{n.message}</p>
-                <span className="text-[11px] text-slate-400 block">{n.createdAt}</span>
+                <p className="text-xs text-neutral-600">{n.message}</p>
+                <span className="text-[11px] text-neutral-400 block">{n.createdAt}</span>
               </div>
-              {n.linkRoute && <ChevronRight className="w-4 h-4 text-slate-400 shrink-0 mt-1" />}
+              {n.linkRoute && <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0 mt-1" />}
             </div>
           ))
         )}
@@ -4722,34 +4744,34 @@ const AuthenticatedShell: React.FC<{
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-white border-r border-slate-200 fixed inset-y-0 z-30">
-        <div className="h-16 px-5 flex items-center border-b border-slate-100">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 bg-white border-r border-[#EAEAEA] fixed inset-y-0 z-30">
+        <div className="h-16 px-5 flex items-center border-b border-[#EAEAEA]">
           <button onClick={() => navigate({ name: 'dashboard' })}>
             <CrewCoveLogo />
           </button>
         </div>
 
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 p-3.5 space-y-1">
           {navItems.map((item) => {
             const active = route.name === item.route.name;
             return (
               <button
                 key={item.label}
                 onClick={() => navigate(item.route)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[10px] text-sm font-medium transition-colors ${
                   active
-                    ? 'bg-indigo-50 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-indigo-50/80 text-indigo-700 font-semibold'
+                    : 'text-neutral-600 hover:bg-[#FAFAFA] hover:text-[#171717]'
                 }`}
               >
                 <span className="flex items-center gap-3">
-                  <item.icon className="w-4 h-4" />
+                  <item.icon className={`w-4 h-4 ${active ? 'text-indigo-600' : 'text-neutral-500'}`} />
                   {item.label}
                 </span>
                 {item.route.name === 'notifications' && unreadCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-semibold tabular-nums">
                     {unreadCount}
                   </span>
                 )}
@@ -4758,17 +4780,17 @@ const AuthenticatedShell: React.FC<{
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-100 space-y-2">
+        <div className="p-3.5 border-t border-[#EAEAEA] space-y-1">
           <button
             onClick={onOpenBackendModal}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-[8px] text-xs font-medium text-neutral-600 hover:bg-[#FAFAFA] hover:text-[#171717] transition-colors"
           >
             <Database className="w-3.5 h-3.5 text-amber-600" />
             Backend / Supabase Status
           </button>
           <button
             onClick={logout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-[8px] text-xs font-medium text-neutral-600 hover:bg-rose-50 hover:text-rose-700 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out
@@ -4779,15 +4801,15 @@ const AuthenticatedShell: React.FC<{
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-slate-900/40" onClick={() => setMobileMenuOpen(false)} />
-          <div className="relative w-64 max-w-[80vw] bg-white h-full flex flex-col z-10 shadow-xl">
-            <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
+          <div className="fixed inset-0 bg-black/30" onClick={() => setMobileMenuOpen(false)} />
+          <div className="relative w-64 max-w-[80vw] bg-white h-full flex flex-col z-10 border-r border-[#EAEAEA] shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
+            <div className="h-16 px-5 flex items-center justify-between border-b border-[#EAEAEA]">
               <CrewCoveLogo size="sm" />
-              <button onClick={() => setMobileMenuOpen(false)} className="p-1 text-slate-500">
+              <button onClick={() => setMobileMenuOpen(false)} className="p-1 text-neutral-500 hover:text-[#171717]">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="flex-1 p-4 space-y-1">
+            <nav className="flex-1 p-3.5 space-y-1">
               {navItems.map((item) => (
                 <button
                   key={item.label}
@@ -4795,10 +4817,10 @@ const AuthenticatedShell: React.FC<{
                     navigate(item.route);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium ${
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium ${
                     route.name === item.route.name
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-indigo-50/80 text-indigo-700 font-semibold'
+                      : 'text-neutral-600 hover:bg-[#FAFAFA]'
                   }`}
                 >
                   <item.icon className="w-4 h-4" />
@@ -4806,10 +4828,10 @@ const AuthenticatedShell: React.FC<{
                 </button>
               ))}
             </nav>
-            <div className="p-4 border-t border-slate-100">
+            <div className="p-3.5 border-t border-[#EAEAEA]">
               <button
                 onClick={logout}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-rose-700 hover:bg-rose-50"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-[8px] text-xs font-medium text-rose-700 hover:bg-rose-50"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign Out
@@ -4822,17 +4844,17 @@ const AuthenticatedShell: React.FC<{
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
         {/* Top Bar with Demo Mode Controls */}
-        <header className="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 h-16 bg-white border-b border-[#EAEAEA] px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+              className="lg:hidden p-2 rounded-[8px] text-neutral-600 hover:bg-[#FAFAFA]"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
-              <Database className="w-3 h-3" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAFAFA] border border-[#EAEAEA] text-neutral-700 text-[11px] font-medium">
+              <Database className="w-3 h-3 text-amber-600" />
               Demo Mode (Local Persistence)
             </span>
           </div>
@@ -4843,7 +4865,7 @@ const AuthenticatedShell: React.FC<{
               aria-label="Switch Demo Persona"
               value={currentUser.id}
               onChange={(e) => switchPersona(e.target.value)}
-              className="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 max-w-[180px] sm:max-w-none"
+              className="px-2.5 py-1.5 text-xs font-medium rounded-[8px] border border-[#EAEAEA] bg-white text-[#171717] max-w-[180px] sm:max-w-none"
             >
               <option value="stu-1">Aarav Sharma (Project Owner)</option>
               <option value="stu-3">Meera Nair (ML Specialist)</option>
